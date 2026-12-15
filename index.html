@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Himalayan Valley — Babylon.js WebGPU 3D World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-screen">
+      <div class="loader-card">
+        <div class="loader-emblem">☸</div>
+        <h1>Himalayan Valley</h1>
+        <p id="loading-status">Initializing Babylon.js WebGPU / WebGL2 engine…</p>
+        <div class="loader-bar-track">
+          <div id="loader-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drag & Drop Blender .glb Overlay -->
+    <div id="glb-drop-overlay" class="hidden">
+      <div class="drop-box">
+        <span class="drop-icon">📦</span>
+        <h2>Drop Blender .glb / .gltf Model</h2>
+        <p>Auto-grounded onto terrain with 4-cascade shadows & river reflections</p>
+      </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast-banner" class="glass-panel hidden"></div>
+
+    <!-- Top-Left Title & World Controls -->
+    <header id="hud-header" class="glass-panel">
+      <div class="brand">
+        <span class="brand-icon">⛰</span>
+        <div>
+          <div class="brand-row">
+            <h1 class="brand-title">Himalayan Valley</h1>
+            <span id="gpu-badge" class="gpu-badge">Babylon.js</span>
+          </div>
+          <p class="brand-sub">Planar Reflections • 4-Cascade Shadows • Blender .glb Ready</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-walk-mode" class="pill-btn" title="First-Person Walk Mode (F)">
+          <span class="btn-icon">🚶</span>
+          <span class="btn-label">Walk</span>
+        </button>
+        <button id="btn-auto-tour" class="pill-btn" title="Cinematic Auto-Tour">
+          <span class="btn-icon">🎬</span>
+          <span class="btn-label">Tour</span>
+        </button>
+        <button id="btn-audio-toggle" class="pill-btn" title="Toggle Spatial Himalayan Ambience (M)">
+          <span class="btn-icon">🔇</span>
+          <span class="btn-label">Sound</span>
+        </button>
+        <button id="btn-load-glb" class="pill-btn" title="Load a Blender .glb/.gltf model into the valley">
+          <span class="btn-icon">📦</span>
+          <span class="btn-label">.glb</span>
+        </button>
+        <input id="glb-file-input" type="file" accept=".glb,.gltf" class="hidden" />
+        <button id="btn-toggle-pois" class="pill-btn active" title="Toggle Landmark Pins">
+          <span class="btn-icon">📍</span>
+        </button>
+        <button id="btn-toggle-hud" class="pill-btn icon-only" title="Hide / Show UI (H)">
+          👁
+        </button>
+      </div>
+    </header>
+
+    <!-- Top-Right Atmosphere Presets -->
+    <aside id="lighting-panel" class="glass-panel">
+      <span class="panel-label">Atmosphere</span>
+      <div class="time-buttons">
+        <button class="time-btn active" data-time="golden" title="Golden Hour">🌅 Golden</button>
+        <button class="time-btn" data-time="morning" title="Morning Mist">🌤 Morning</button>
+        <button class="time-btn" data-time="midday" title="Alpine Midday">☀️ Midday</button>
+        <button class="time-btn" data-time="dusk" title="Lantern Dusk">🏮 Dusk</button>
+      </div>
+    </aside>
+
+    <!-- Floating POI Labels Container -->
+    <div id="poi-layer"></div>
+
+    <!-- Active Landmark Info Card -->
+    <div id="poi-card" class="glass-panel hidden">
+      <button id="poi-card-close" aria-label="Close">✕</button>
+      <div class="poi-card-badge" id="poi-card-zone">Sacred Citadel</div>
+      <h2 id="poi-card-title">Boudhanath Stupa</h2>
+      <p id="poi-card-desc"></p>
+    </div>
+
+    <!-- Walk Mode Banner -->
+    <div id="walk-banner" class="glass-panel hidden">
+      <span><strong>Walk Mode:</strong> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to explore • Drag mouse to look • <kbd>Shift</kbd> sprint • <kbd>Esc</kbd> exit</span>
+      <button id="btn-exit-walk" class="pill-btn active">Exit Walk</button>
+    </div>
+
+    <!-- Bottom Camera Viewpoints Dock -->
+    <nav id="camera-dock" class="glass-panel" aria-label="Camera Viewpoints">
+      <button class="cam-btn active" data-view="panorama">1. Full Panorama</button>
+      <button class="cam-btn" data-view="durbar">2. Durbar Plaza</button>
+      <button class="cam-btn" data-view="stupa">3. Boudhanath Stupa</button>
+      <button class="cam-btn" data-view="waterfall">4. Gorge & Bridge</button>
+      <button class="cam-btn" data-view="golden">5. Golden Temple</button>
+      <button class="cam-btn" data-view="terai">6. Terai & Rhinos</button>
+      <button class="cam-btn" data-view="summit">7. Machapuchare</button>
+    </nav>
+
+    <!-- Subtle Controls Hint -->
+    <div id="controls-hint" class="glass-panel">
+      Drag to orbit • Scroll to zoom • Drop any Blender <strong>.glb</strong> onto scene • Keys <kbd>1</kbd>–<kbd>7</kbd> views • <kbd>F</kbd> walk • <kbd>M</kbd> sound
+    </div>
+
+    <!-- Floating button when HUD is hidden -->
+    <button id="btn-restore-hud" class="glass-panel hidden">Show Controls (H)</button>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

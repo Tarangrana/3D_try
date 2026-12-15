@@ -1,0 +1,33 @@
+{
+  "description": "Blender -> Babylon.js Hybrid .glb Hero Asset Manifest. Set enabled: true after placing or generating the corresponding .glb file in public/models/ to automatically override the procedural landmark with your sculpted Blender mesh.",
+  "assets": [
+    {
+      "slot": "boudhanath_stupa",
+      "file": "boudhanath_stupa.glb",
+      "enabled": false,
+      "targetHeight": 14.2,
+      "replacePlaceholder": true
+    },
+    {
+      "slot": "durbar_pagoda",
+      "file": "durbar_pagoda.glb",
+      "enabled": false,
+      "targetHeight": 13.4,
+      "replacePlaceholder": true
+    },
+    {
+      "slot": "golden_temple",
+      "file": "golden_temple.glb",
+      "enabled": false,
+      "targetHeight": 11.2,
+      "replacePlaceholder": true
+    },
+    {
+      "slot": "rhino_1",
+      "file": "one_horned_rhino.glb",
+      "enabled": false,
+      "targetHeight": 2.4,
+      "replacePlaceholder": true
+    }
+  ]
+}
